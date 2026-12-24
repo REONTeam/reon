@@ -8,26 +8,35 @@
 	<form method="post" action="/admin/users.php">
 		<div class="mb-3">
 			<label for="accountId" class="form-label">{{'admin-panel.acc-id'|trans}}</label>
-			<input id="accountId" type="text" readonly class="form-control" value="{{user.id|e}}">
+			<input id="accountId" name="accountId" type="text" readonly class="form-control" style="width: auto;" value="{{user.id|e}}">
+			<small><p>{{'admin-panel.acc-id-desc'|trans}}</p></small>
 		</div>
 		<div class="mb-3">
 			<label for="dionPppId" class="form-label">{{'admin-panel.gb-id'|trans}}</label>
-			<input id="dionPppId" type="text" class="form-control" value="{{user.dion_ppp_id|e}}">
+			<input id="dionPppId" name="dionPppId" type="text" class="form-control" style="width: auto;" value="{{user.dion_ppp_id|e}}">
+			<small><p>{{'admin-panel.gb-id-desc'|trans}}</p></small>
 		</div>
 		<div class="mb-3">
 			<label for="dionEmail" class="form-label">{{'admin-panel.gb-email'|trans}}</label>
 			<div style="display: block;">
-				<input id="dionEmail" type="text" class="form-control" style="display: inline; width: auto;" value="{{user.dion_email_local|e}}">
+				<input id="dionEmail" name="dionEmail" type="text" class="form-control" style="display: inline; width: auto;" value="{{user.dion_email_local|e}}">
 				@{{email_domain|e}}
 			</div>
+			<small><p>{{'admin-panel.gb-email-desc'|trans}}</p></small>
 		</div>
 		<div class="mb-3">
 			<label for="dionPassword" class="form-label">{{'account.log-in-password'|trans}}</label>
-			<input id="dionPassword" type="text" class="form-control" value="{{user.log_in_password|e}}">
+			<input id="dionPassword" name="dionPassword" type="text" class="form-control" style="width: auto;" value="{{user.log_in_password|e}}">
+			<small><p>{{'admin-panel.gb-pass-desc'|trans}}</p></small>
 		</div>
 		<div class="mb-3">
-			<input id="adminAccess" type="checkbox" {% if user.admin_access %}checked{% endif %}>
+			<input id="adminAccess" name="adminAccess" type="checkbox" {% if user.admin_access %}checked{% endif %}>
 			<label for="adminAccess" class="form-label">{{'admin-panel.is-admin'|trans}}</label>
+		</div>
+		<div class="mb-3">
+			<label for="editReason" class="form-label">{{'admin-panel.reason'|trans}}</label>
+			<input id="editReason" name="editReason" type="text" class="form-control">
+			<small><p>{{'admin-panel.reason-desc'|trans}}</p></small>
 		</div>
 		<div class="mb-3">
 			<button type="submit" class="btn btn-primary">{{'admin-panel.ok'|trans}}</button>

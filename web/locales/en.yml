@@ -99,14 +99,24 @@ admin-panel:
   users: User management
   users-desc: Here you can manage the users and accounts on REON.
   edit-user: Manage user
-  edit-user-desc: This user will be sent an email to notify them of your changes.
+  edit-user-desc: This user will be sent an email to notify them of your changes. The listed
+    restrictions are mainly for Mobile Trainer compatibility.
   ok: OK
   cancel: Cancel
   acc-id: Database ID
+  acc-id-desc: This cannot be changed.
   gb-id: Login ID
+  gb-id-desc: This should be a lowercase "g" followed by nine digits.
   gb-email: REON email
+  gb-email-desc: This should be eight alphanumeric characters.
   acc-email: Account email
+  gb-pass-desc: This should be 4-8 alphanumeric characters. It should include at least one
+    letter, and at least one digit.
   is-admin: Has admin access?
+  reason: Reason
+  reason-desc: This reason will appear in the email sent to the user.
+  users-status-1: Account successfully updated!
+  users-status-2: Account update failed!
   action: Action
   manage: Manage
   new: New
