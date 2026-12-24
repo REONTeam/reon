@@ -90,6 +90,27 @@ password-reset:
   email-sent: If registered, an email containing a link to reset your password was
     sent to the specified email address.
   success: Your password was reset successfully.
+admin-panel:
+  access-denied: Access denied!
+  access-denied-desc: You do not have permission to access this page.
+  index: Admin panel
+  index-desc: Welcome to the admin panel! Here you can perform administrative actions that
+    affect the whole server. Remember, with great power comes great responsibility.
+  users: User management
+  users-desc: Here you can manage the users and accounts on REON.
+  edit-user: Manage user
+  edit-user-desc: This user will be sent an email to notify them of your changes.
+  ok: OK
+  cancel: Cancel
+  acc-id: Database ID
+  gb-id: Login ID
+  gb-email: REON email
+  acc-email: Account email
+  is-admin: Has admin access?
+  action: Action
+  manage: Manage
+  new: New
+  close-user: Delete Account
 account:
   your-reon-account: Your REON account
   account-details: Account details

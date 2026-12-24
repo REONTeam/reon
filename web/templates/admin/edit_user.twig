@@ -1,0 +1,38 @@
+{% extends "admin/index.twig" %}
+
+{% block admin_title %}{{'admin-panel.edit-user'|trans}}{% endblock %}
+
+{% block admin_content %}
+	<h1>{{'admin-panel.edit-user'|trans}}</h1>
+	<div class="admin-prose">{{'admin-panel.edit-user-desc'|trans}}</div>
+	<form method="post" action="/admin/users.php">
+		<div class="mb-3">
+			<label for="accountId" class="form-label">{{'admin-panel.acc-id'|trans}}</label>
+			<input id="accountId" type="text" readonly class="form-control" value="{{user.id|e}}">
+		</div>
+		<div class="mb-3">
+			<label for="dionPppId" class="form-label">{{'admin-panel.gb-id'|trans}}</label>
+			<input id="dionPppId" type="text" class="form-control" value="{{user.dion_ppp_id|e}}">
+		</div>
+		<div class="mb-3">
+			<label for="dionEmail" class="form-label">{{'admin-panel.gb-email'|trans}}</label>
+			<div style="display: block;">
+				<input id="dionEmail" type="text" class="form-control" style="display: inline; width: auto;" value="{{user.dion_email_local|e}}">
+				@{{email_domain|e}}
+			</div>
+		</div>
+		<div class="mb-3">
+			<label for="dionPassword" class="form-label">{{'account.log-in-password'|trans}}</label>
+			<input id="dionPassword" type="text" class="form-control" value="{{user.log_in_password|e}}">
+		</div>
+		<div class="mb-3">
+			<input id="adminAccess" type="checkbox" {% if user.admin_access %}checked{% endif %}>
+			<label for="adminAccess" class="form-label">{{'admin-panel.is-admin'|trans}}</label>
+		</div>
+		<div class="mb-3">
+			<button type="submit" class="btn btn-primary">{{'admin-panel.ok'|trans}}</button>
+			<a href="/admin/users.php" class="btn btn-primary">{{'admin-panel.cancel'|trans}}</a>
+		</div>
+	</form>
+	<a href="/admin/close_user.php?id={{user.id}}" class="btn btn-nuclear">{{'admin-panel.close-user'|trans}}</a>
+{% endblock %}

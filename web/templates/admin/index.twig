@@ -1,0 +1,25 @@
+{% extends "main.twig" %}
+
+{% block head %}
+	<link href="{{asset('/css/admin.css')}}" rel="stylesheet">
+{% endblock %}
+
+{% block title %}
+	{% block admin_title %}{{'admin-panel.index'|trans}}{% endblock %}
+{% endblock %}
+
+{% block content %}
+	<aside class="admin-sidebar">
+		<nav class="admin-menu">
+			<a class="admin-menu-item" href="/admin/index.php">{{'admin-panel.index'|trans}}</a>
+			<a class="admin-menu-item" href="/admin/users.php">{{'admin-panel.users'|trans}}</a>
+		</nav>
+	</aside>
+
+	{% block admin_content %}
+		<h1>{{'admin-panel.index'|trans}}</h1>
+		<div class="admin-prose">
+			{{'admin-panel.index-desc'|trans}}
+		</div>
+	{% endblock %}
+{% endblock %}
