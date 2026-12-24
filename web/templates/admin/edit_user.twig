@@ -36,10 +36,10 @@
 		<div class="mb-3">
 			<label for="editReason" class="form-label">{{'admin-panel.reason'|trans}}</label>
 			<input id="editReason" name="editReason" type="text" class="form-control">
-			<small><p>{{'admin-panel.reason-desc'|trans}}</p></small>
+			<small><p>{{'admin-panel.reason-desc'|trans({'%locale%':('language.'~user.locale)|trans})}}</p></small>
 		</div>
 		<div class="mb-3">
-			<button type="submit" class="btn btn-primary">{{'admin-panel.ok'|trans}}</button>
+			<button name="action" type="submit" class="btn btn-primary" value="edit_user">{{'admin-panel.ok'|trans}}</button>
 			<a href="/admin/users.php" class="btn btn-primary">{{'admin-panel.cancel'|trans}}</a>
 		</div>
 	</form>

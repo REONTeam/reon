@@ -6,7 +6,7 @@
 	<h1>{{'admin-panel.users'|trans}}</h1>
 	<div class="admin-prose">{{'admin-panel.users-desc'|trans}}</div>
 	{% if status %}
-		<small><p>{{('admin-panel.users-status-'~status)|trans}}</p></small>
+		<small><p>{{('admin-panel.users-status.'~status)|trans}}</p></small>
 	{% endif %}
 	<table class="admin-table">
 		<thead>

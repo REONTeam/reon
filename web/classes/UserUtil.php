@@ -176,6 +176,20 @@
 			return 0;
 		}
 		
+		public function sendCloseUserEmail($reason, $email) {
+			$hostname = ConfigUtil::getInstance()->getConfig()["hostname"];
+			$email_domain = ConfigUtil::getInstance()->getConfig()["email_domain"];
+			$from = "noreply@".$email_domain;
+			$subject = "REON account update";
+			$message = TemplateUtil::render("/email/close_user", [
+				"reason" => $reason
+			]);
+			
+			self::$instance->sendUtf8Email($email, $from, $subject, $message);
+			
+			return 0;
+		}
+		
 		private function sendUtf8Email($to, $from, $subject, $message) {
 			$mail = new PHPMailer();
 			$mail->CharSet = PHPMailer::CHARSET_UTF8;

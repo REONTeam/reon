@@ -18,7 +18,6 @@
 		public function checkAccess() {
 			session_start();
 			if (!SessionUtil::getInstance()->isSessionActive()) {
-				echo TemplateUtil::render("/admin/access-denied", []);
 				return false;
 			}
 			$db = DBUtil::getInstance()->getDB();
@@ -26,7 +25,6 @@
 			$stmt->bind_param("i", $_SESSION["user_id"]);
 			$stmt->execute();
 			if (!DBUtil::fancy_get_result($stmt)[0]["admin_access"]) {
-				echo TemplateUtil::render("/admin/access-denied", []);
 				return false;
 			}
 			return true;

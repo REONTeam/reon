@@ -101,6 +101,10 @@ admin-panel:
   edit-user: Manage user
   edit-user-desc: This user will be sent an email to notify them of your changes. The listed
     restrictions are mainly for Mobile Trainer compatibility.
+  close-user: Delete Account
+  close-user-desc: Are you sure you want to delete account (ID %id%)? Once the account is
+    deleted, all of this user's records will be deleted and cannot be recovered! This user
+    will be sent an email to notify them of this action.
   ok: OK
   cancel: Cancel
   acc-id: Database ID
@@ -113,14 +117,15 @@ admin-panel:
   gb-pass-desc: This should be 4-8 alphanumeric characters. It should include at least one
     letter, and at least one digit.
   is-admin: Has admin access?
-  reason: Reason
-  reason-desc: This reason will appear in the email sent to the user.
-  users-status-1: Account successfully updated!
-  users-status-2: Account update failed!
+  reason: Reason (Optional)
+  reason-desc: This reason will appear in the email sent to the user. Write it in %locale% if possible!
+  users-status:
+  - ""
+  - Account successfully updated!
+  - Account update failed!
   action: Action
   manage: Manage
   new: New
-  close-user: Delete Account
 account:
   your-reon-account: Your REON account
   account-details: Account details
