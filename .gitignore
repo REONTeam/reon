@@ -4,6 +4,7 @@ vhost.conf
 mail/node_modules
 app/*/node_modules
 web/tmp
+web/cgb/pokemon/bxt_runtime_state.json
 web/vendor
 .env
 web/locales/raw/

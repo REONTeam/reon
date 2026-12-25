@@ -28,6 +28,7 @@ A `docker-compose.yml` is provided which will run all the required services. To 
    - The included compose file exposes the MySQL port, so make sure you choose secure passwords
    - Do NOT change the `mysql_host` option in `config.json` unless you plan to use an external MySQL database
    - MYSQL_ROOT_PASSWORD is only needed for the `db` container and is not used by the other services
+   - Set REON_UID and REON_GID to the output of `id -u` and `id -g`, so files the cron jobs write into `web/` belong to you
 4. Run `docker compose up -d` to start the services
 
 Your REON server should now be accessible at http://localhost/.

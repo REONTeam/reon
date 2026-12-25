@@ -122,11 +122,8 @@ RUN curl -fsSLO "$SUPERCRONIC_URL" \
     && mv "$SUPERCRONIC" "/usr/local/bin/${SUPERCRONIC}" \
     && ln -s "/usr/local/bin/${SUPERCRONIC}" /usr/local/bin/supercronic
 
-COPY app/docker_entry.sh /entrypoint.sh
 COPY app/docker.crontab /etc/cron.d/crontab
 RUN chmod 0644 /etc/cron.d/crontab
-
-ENTRYPOINT ["/entrypoint.sh"]
 
 WORKDIR /app
 
@@ -141,12 +138,16 @@ COPY --from=bottle-deps /app/node_modules ./mail-bottle/node_modules
 
 COPY app/auto-schedule auto-schedule
 COPY --from=auto-schedule-deps /app/node_modules ./auto-schedule/node_modules
+# auto-schedule saves cycle_state.json and rotation output in here. Compose runs
+# this container as the host user, whose uid isn't known at build time.
+RUN find /app/auto-schedule/files -type d -exec chmod a+rwx {} +
 
 COPY --from=pokemon-legality /app/pokemon-legality /app/pokemon-legality
 ENV POKEMON_LEGALITY_BIN=/app/pokemon-legality/LegalityCheckerConsole
 
 COPY app/bxt_config_loader.js /app/
 
+USER node
 CMD ["/usr/local/bin/supercronic", "/etc/cron.d/crontab"]
 
 ### DNS server
