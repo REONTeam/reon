@@ -71,18 +71,15 @@ services:
     depends_on:
       - web
 
+  # Development mail server. Accepts all mail and serves it over POP3 without
+  # checking passwords. Read what was sent at http://localhost:9000/.
   mail:
-    build:
-      dockerfile: Dockerfile
-      target: mail
+    image: inbucket/inbucket:3.1.1
     ports:
-      - 25:25
-      - 110:110
-    volumes:
-      - ./config.json:/app/config.json:ro
-    depends_on:
-      migrate:
-        condition: service_completed_successfully
+      # The games always connect on 25 and 110.
+      - 25:2500
+      - 110:1100
+      - 9000:9000
 
   dns:
     build:
