@@ -107,7 +107,6 @@ RUN npm ci
 
 # Based on https://github.com/AnalogJ/docker-cron
 FROM node:${NODE_VERSION} AS cron
-RUN 
 RUN apt-get -y update \
     && apt-get install -y --no-install-recommends curl tzdata libicu76 \
     && rm -rf /var/lib/apt/lists/*

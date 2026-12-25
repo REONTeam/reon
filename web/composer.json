@@ -9,5 +9,10 @@
     },
     "require-dev": {
         "robmorgan/phinx": "^0.16"
+    },
+    "config": {
+        "platform": {
+            "php": "8.3"
+        }
     }
 }
