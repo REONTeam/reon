@@ -34,8 +34,14 @@ services:
     build:
       dockerfile: Dockerfile
       target: cron
+    # Files the jobs write into web/ should belong to you, not root.
+    user: "${REON_UID:-1000}:${REON_GID:-1000}"
     volumes:
     - "./config.json:/app/config.json"
+    # The jobs find the site at ../../web from /app/<job>, and auto-schedule
+    # rewrites web/cgb/pokemon/bxt_config.php, so this must be the same
+    # directory the web service mounts.
+    - "./web:/web"
     depends_on:
       migrate:
         condition: service_completed_successfully
@@ -71,18 +77,15 @@ services:
     depends_on:
       - web
 
+  # Development mail server. Accepts all mail and serves it over POP3 without
+  # checking passwords. Read what was sent at http://localhost:9000/.
   mail:
-    build:
-      dockerfile: Dockerfile
-      target: mail
+    image: inbucket/inbucket:3.1.1
     ports:
-      - 25:25
-      - 110:110
-    volumes:
-      - ./config.json:/app/config.json:ro
-    depends_on:
-      migrate:
-        condition: service_completed_successfully
+      # The games always connect on 25 and 110.
+      - 25:2500
+      - 110:1100
+      - 9000:9000
 
   dns:
     build:
