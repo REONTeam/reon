@@ -90,6 +90,43 @@ password-reset:
   email-sent: If registered, an email containing a link to reset your password was
     sent to the specified email address.
   success: Your password was reset successfully.
+admin-panel:
+  access-denied: Access denied!
+  access-denied-desc: You do not have permission to access this page.
+  index: Admin panel
+  index-desc: Welcome to the admin panel! Here you can perform administrative actions that
+    affect the whole server. Remember, with great power comes great responsibility.
+  users: User management
+  users-desc: Here you can manage the users and accounts on REON.
+  edit-user: Manage user
+  edit-user-desc: This user will be sent an email to notify them of your changes. The listed
+    restrictions are mainly for Mobile Trainer compatibility.
+  close-user: Delete account
+  close-user-desc: Are you sure you want to delete account (ID %id%)? Once the account is
+    deleted, all of this user's records will be deleted and cannot be recovered! This user
+    will be sent an email to notify them of this action.
+  acc-id: Database ID
+  acc-id-desc: This cannot be changed.
+  gb-id: Login ID
+  gb-id-desc: This should be a lowercase "g" followed by nine digits.
+  gb-email: REON email
+  gb-email-desc: This should be eight alphanumeric characters.
+  acc-email: Account email
+  gb-pass-desc: This should be 4-8 alphanumeric characters. It should include at least one
+    letter, and at least one digit.
+  is-admin: Has admin access?
+  reason: Reason (Optional)
+  reason-desc: This reason will appear in the email sent to the user. Write it in %locale% if possible!
+  users-status:
+  - ""
+  - Account successfully updated!
+  - Account update failed!
+  ok: OK
+  cancel: Cancel
+  action: Action
+  manage: Manage
+  new: New
+  other-options: Other options
 account:
   your-reon-account: Your REON account
   account-details: Account details
@@ -110,6 +147,10 @@ account:
   email-changed-success: Your email was changed successfully.
   change-your-password: Change your password
   password-changed-success: Your password was changed successfully.
+  delete: Delete account
+  delete-warn: Are you sure you want to delete your account? Once your account is deleted,
+    all of your records will be deleted and cannot be recovered!
+  delete-done: Your account has been deleted.
   pokemon-crystal-settings: Pokémon Crystal settings
   trade-corner-region-allowlist: 'Trade Corner: Trading Preferences'
   trade-region-allowlist-blurb: Select the region pool you’re willing to trade with

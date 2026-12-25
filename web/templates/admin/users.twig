@@ -1,0 +1,33 @@
+{% extends "admin/index.twig" %}
+
+{% block admin_title %}{{'admin-panel.users'|trans}}{% endblock %}
+
+{% block admin_content %}
+	<h1>{{'admin-panel.users'|trans}}</h1>
+	<div class="admin-prose">{{'admin-panel.users-desc'|trans}}</div>
+	{% if status %}
+		<small><p>{{('admin-panel.users-status.'~status)|trans}}</p></small>
+	{% endif %}
+	<table class="admin-table">
+		<thead>
+			<tr>
+				<th>{{'admin-panel.acc-id'|trans}}</th>
+				<th>{{'admin-panel.gb-id'|trans}}</th>
+				<th>{{'admin-panel.gb-email'|trans}}</th>
+				<th>{{'admin-panel.acc-email'|trans}}</th>
+				<th>{{'admin-panel.action'|trans}}</th>
+			</tr>
+		</thead>
+		<tbody>
+		{% for user in users %}
+			<tr>
+				<td>{{user.id|e}}</td>
+				<td>{{user.dion_ppp_id|e}}</td>
+				<td>{{user.dion_email_local|e}}@{{email_domain|e}}</td>
+				<td>{{user.email|e}}</td>
+				<td><a href="/admin/edit_user.php?id={{user.id}}" class="btn btn-primary">{{'admin-panel.manage'|trans}}</a></td>
+			</tr>
+		{% endfor %}
+		</tbody>
+	</table>
+{% endblock %}

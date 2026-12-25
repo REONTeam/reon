@@ -26,6 +26,28 @@
 			
 		}
 		
+		public function deleteUser($reason, $id) {
+			$db = DBUtil::getInstance()->getDB();
+			$stmt = $db->prepare("select email from sys_users where id = ?");
+			$stmt->bind_param("i", $id);
+			$stmt->execute();
+			$email = $stmt->get_result()->fetch_assoc()["email"];
+			
+			$db->begin_transaction();
+			try {
+				// TODO: delete the user's personal info!
+				$stmt = $db->prepare("delete from sys_users where id = ?");
+				$stmt->bind_param("i", $id);
+				$stmt->execute();
+				$db->commit();
+			} catch (mysqli_sql_exception $e) {
+				$db->rollback();
+				return 1;
+			}
+			
+			return $this->sendCloseUserEmail($reason, $email);
+		}
+		
 		public function changePassword($password, $newPassword, $newPasswordConfirm) {
 			if ($newPassword != $newPasswordConfirm) return 3;
 			if (!self::$instance->verifyPassword($password)) return 1;
@@ -154,6 +176,35 @@
 				"hostname" => $hostname,
 				"id" => $user_id,
 				"key" => urlencode($key)
+			]);
+			
+			self::$instance->sendUtf8Email($email, $from, $subject, $message);
+			
+			return 0;
+		}
+		
+		public function sendEditUserEmail($reason, $email) {
+			$hostname = ConfigUtil::getInstance()->getConfig()["hostname"];
+			$email_domain = ConfigUtil::getInstance()->getConfig()["email_domain"];
+			$from = "noreply@".$email_domain;
+			$subject = "REON account update";
+			$message = TemplateUtil::render("/email/edit_user", [
+				"hostname" => $hostname,
+				"reason" => $reason
+			]);
+			
+			self::$instance->sendUtf8Email($email, $from, $subject, $message);
+			
+			return 0;
+		}
+		
+		public function sendCloseUserEmail($reason, $email) {
+			$hostname = ConfigUtil::getInstance()->getConfig()["hostname"];
+			$email_domain = ConfigUtil::getInstance()->getConfig()["email_domain"];
+			$from = "noreply@".$email_domain;
+			$subject = "REON account update";
+			$message = TemplateUtil::render("/email/close_user", [
+				"reason" => $reason
 			]);
 			
 			self::$instance->sendUtf8Email($email, $from, $subject, $message);

@@ -16,6 +16,11 @@
   --reon-blue: #2e97dd;
   --reon-blue-light: #3eb0f6;
 
+  /* Reds - for red "nuclear" buttons
+     (different shades of reon-red, analogous to reon-blue) */
+  --reon-red-deep: #90002e;
+  --reon-red-light: #c81a5a;
+
   /* CGB "color family" — the five Game Boy Color marketing hues
      (same swatch as .cgb-gradient-border and the Mobile Adapter SVGs) */
   --reon-red: #b80a41;
@@ -189,6 +194,19 @@ header.navbar .nav-link.active {
   color: #fff;
   filter: brightness(1.08);
   background: linear-gradient(180deg, var(--reon-blue-light) 0%, var(--reon-blue-deep) 100%);
+}
+
+.btn-nuclear,
+.btn-nuclear:focus {
+  color: #fff;
+  border-color: var(--reon-ink);
+  background: linear-gradient(180deg, var(--reon-red-light) 0%, var(--reon-red-deep) 100%);
+}
+
+.btn-nuclear:hover {
+  color: #fff;
+  filter: brightness(1.08);
+  background: linear-gradient(180deg, var(--reon-red-light) 0%, var(--reon-red-deep) 100%);
 }
 
 .btn-outline-primary,

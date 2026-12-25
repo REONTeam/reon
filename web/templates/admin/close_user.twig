@@ -1,0 +1,20 @@
+{% extends "admin/index.twig" %}
+
+{% block admin_title %}{{'admin-panel.close-user'|trans}}{% endblock %}
+
+{% block admin_content %}
+	<h1>{{'admin-panel.close-user'|trans}}</h1>
+	<div class="admin-prose">{{'admin-panel.close-user-desc'|trans({'%id%':user.id})}}</div>
+	<form action="/admin/users.php" method="post">
+		<input name="accountId" type="hidden" value="{{user.id}}">
+		<div class="mb-3">
+			<label for="editReason" class="form-label">{{'admin-panel.reason'|trans}}</label>
+			<input id="editReason" name="editReason" type="text" class="form-control">
+			<small><p>{{'admin-panel.reason-desc'|trans({'%locale%':('language.'~user.locale)|trans})}}</p></small>
+		</div>
+		<div class="mb-3">
+			<a href="/admin/users.php" class="btn btn-primary">{{'admin-panel.cancel'|trans}}</a>
+			<button name="action" type="submit" class="btn btn-nuclear" value="close_user">{{'admin-panel.close-user'|trans}}</button>
+		</div>
+	</form>
+{% endblock %}

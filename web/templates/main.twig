@@ -53,12 +53,12 @@
 								{% set lang_tmpl = 'locale.' ~ curr_locale %}{{ lang_tmpl|trans }}
 							</a>
 							<ul id="localeDropdownMenu" class="dropdown-menu locale-dropdown-menu" aria-labelledby="localeDropdown">
-								<li><a class="dropdown-item" href="?lang=en" data-locale-code="en">{{'locale.en'|trans}}</a></li>
-								<li><a class="dropdown-item" href="?lang=ja" data-locale-code="ja">{{'locale.ja'|trans}}</a></li>
-								<li><a class="dropdown-item" href="?lang=de" data-locale-code="de">{{'locale.de'|trans}}</a></li>
-								<li><a class="dropdown-item" href="?lang=es" data-locale-code="es">{{'locale.es'|trans}}</a></li>
-								<li><a class="dropdown-item" href="?lang=it" data-locale-code="it">{{'locale.it'|trans}}</a></li>
-								<li><a class="dropdown-item" href="?lang=fr" data-locale-code="fr">{{'locale.fr'|trans}}</a></li>
+								<li><a class="dropdown-item" href="?lang=en" data-locale-code="en">{{'locale.en'|trans(locale='en')}}</a></li>
+								<li><a class="dropdown-item" href="?lang=ja" data-locale-code="ja">{{'locale.ja'|trans(locale='ja')}}</a></li>
+								<li><a class="dropdown-item" href="?lang=de" data-locale-code="de">{{'locale.de'|trans(locale='de')}}</a></li>
+								<li><a class="dropdown-item" href="?lang=es" data-locale-code="es">{{'locale.es'|trans(locale='es')}}</a></li>
+								<li><a class="dropdown-item" href="?lang=it" data-locale-code="it">{{'locale.it'|trans(locale='it')}}</a></li>
+								<li><a class="dropdown-item" href="?lang=fr" data-locale-code="fr">{{'locale.fr'|trans(locale='fr')}}</a></li>
 							</ul>
 						</li>
 						{% if session_active %}
