@@ -1,6 +1,6 @@
-ARG NODE_VERSION=25.2-trixie
+ARG NODE_VERSION=24.24-trixie
 ARG PHP_VERSION=8.3
-ARG DOTNET_VERSION=9.0
+ARG DOTNET_VERSION=10.0
 
 ### Legality checker
 #See https://aka.ms/containerfastmode to understand how Visual Studio uses this Dockerfile to build your images for faster debugging.
@@ -151,7 +151,7 @@ CMD ["/usr/local/bin/supercronic", "/etc/cron.d/crontab"]
 
 ### DNS server
 
-FROM alpine:3.20 AS dns
+FROM alpine:3.25 AS dns
 RUN apk --no-cache add dnsmasq
 COPY docker-dns-entry.sh /entrypoint.sh
 EXPOSE 53/udp
