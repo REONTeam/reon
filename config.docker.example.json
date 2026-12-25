@@ -1,0 +1,20 @@
+{
+	"hostname": "example.net",
+	"email_domain": "example.net",
+	"email_domain_dion": "xxxx.dion.ne.jp",
+	"mysql_host": "db",
+	"mysql_user": "reon",
+	"mysql_password": "password",
+	"mysql_database": "db",
+	"smtp_host": "mail",
+	"smtp_port": 2500,
+	"smtp_auth": false,
+	"smtp_user": "USER",
+	"smtp_pass": "PASS",
+	"smtp_secure": "none",
+	"mobile_center_name": "EXAMPLE Server!",
+	"mobile_center_numb": "#9677",
+	"amoj_regist": "h200",
+	"agtj_email": "system@xxxx.dion.ne.jp",
+	"agtj_track": "system@xxxx.dion.ne.jp"
+}
