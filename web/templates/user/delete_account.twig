@@ -1,0 +1,14 @@
+{% extends "main.twig" %}
+
+{% block title %}{{'account.delete'|trans}}{% endblock %}
+
+{% block content %}
+	<h1>{{'account.delete'|trans}}</h1>
+	<div class="d-flex">{{'account.delete-warn'|trans}}</div>
+	<form method="post">
+		<div class="mb-3">
+			<a href="/user/summary.php" class="btn btn-primary">{{'cancel'|trans}}</a>
+			<button type="submit" class="btn btn-nuclear">{{'account.delete'|trans}}</button>
+		</div>
+	</form>
+{% endblock %}

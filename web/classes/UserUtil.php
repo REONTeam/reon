@@ -26,6 +26,28 @@
 			
 		}
 		
+		public function deleteUser($reason, $id) {
+			$db = DBUtil::getInstance()->getDB();
+			$stmt = $db->prepare("select email from sys_users where id = ?");
+			$stmt->bind_param("i", $id);
+			$stmt->execute();
+			$email = $stmt->get_result()->fetch_assoc()["email"];
+			
+			$db->begin_transaction();
+			try {
+				// TODO: delete the user's personal info!
+				$stmt = $db->prepare("delete from sys_users where id = ?");
+				$stmt->bind_param("i", $id);
+				$stmt->execute();
+				$db->commit();
+			} catch (mysqli_sql_exception $e) {
+				$db->rollback();
+				return 1;
+			}
+			
+			return $this->sendCloseUserEmail($reason, $email);
+		}
+		
 		public function changePassword($password, $newPassword, $newPasswordConfirm) {
 			if ($newPassword != $newPasswordConfirm) return 3;
 			if (!self::$instance->verifyPassword($password)) return 1;

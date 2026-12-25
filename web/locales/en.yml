@@ -147,6 +147,10 @@ account:
   email-changed-success: Your email was changed successfully.
   change-your-password: Change your password
   password-changed-success: Your password was changed successfully.
+  delete: Delete account
+  delete-warn: Are you sure you want to delete your account? Once your account is deleted,
+    all of your records will be deleted and cannot be recovered!
+  delete-done: Your account has been deleted.
   pokemon-crystal-settings: Pokémon Crystal settings
   trade-corner-region-allowlist: 'Trade Corner: Trading Preferences'
   trade-region-allowlist-blurb: Select the region pool you’re willing to trade with

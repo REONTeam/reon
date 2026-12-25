@@ -20,26 +20,7 @@
 				$status = 2;
 			}
 		} else if ($_POST["action"] === "close_user") {
-			$db->beginTransaction();
-			try {
-				$stmt = $db->prepare("delete from sys_users where id=?");
-				$stmt->bind_param("sssii", $_POST["dionPppId"], $_POST["dionEmail"], $_POST["dionPassword"], $admin_access, $_POST["accountId"]);
-				if ($stmt->execute()) {
-					// TODO: delete all personal info!
-					$status = 1;
-					$stmt = $db->prepare("select email from sys_users where id=?");
-					$stmt->bind_param("i", $_POST["accountId"]);
-					$stmt->execute();
-					$email = DBUtil::fancy_get_result($stmt)[0]["email"];
-					UserUtil::getInstance()->sendCloseUserEmail($_POST["editReason"], $email);
-				} else {
-					$status = 2;
-				}
-				$db->commit();
-			} catch (mysqli_sql_exception $e) {
-				$db->rollback();
-				$status = 2;
-			}
+			$status = UserUtil::getInstance()->deleteUser($_POST["editReason"], $_POST["accountId"]) ? 2 : 1;
 		}
 		$stmt = $db->prepare("select * from sys_users");
 		$stmt->execute();
